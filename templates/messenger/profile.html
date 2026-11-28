@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ member.username }}</h1>
+{% if profile.avatar %}
+    <img class="rounded" src="{{ profile.avatar.url }}" width="100" alt="Аватар">
+{% endif %}
+{% if profile.bio %}
+    {{ profile.bio|linebreaks }}
+{% endif %}
+{% if user == member %}
+    <p><a href="{% url 'messenger:profile_edit' %}">Редагувати профіль</a></p>
+{% endif %}
+
+<h2>Публікації</h2>
+{% for post in posts %}
+    <article class="card card-body my-3">
+        {% include "messenger/post.html" %}
+        <a href="{% url 'messenger:detail' post.pk %}">Відкрити публікацію</a>
+    </article>
+{% empty %}
+    <p>Публікацій поки немає.</p>
+{% endfor %}
+{% endblock %}

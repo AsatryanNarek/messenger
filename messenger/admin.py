@@ -1,3 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Comment, Like, Post, Profile
+
+admin.site.register([Post, Comment, Like, Profile])

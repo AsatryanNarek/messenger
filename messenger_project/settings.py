@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-(ki!j6w-jcy%pn)r2d^%)75%kqbn)tv^v82cuql&b-5l1lqmz)'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-local-development-only")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -103,7 +103,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'uk'
 
 TIME_ZONE = 'UTC'
 
@@ -133,6 +133,8 @@ MAILERS = {
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-LOGIN_REDIRECT_URL = 'messenger:task-list'
-LOGOUT_REDIRECT_URL = 'messenger:task-list'
+LOGIN_REDIRECT_URL = 'messenger:feed'
+LOGOUT_REDIRECT_URL = 'messenger:feed'
 LOGIN_URL = "/login/"
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

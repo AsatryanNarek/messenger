@@ -1,0 +1,16 @@
+<p>
+    <a href="{% url 'messenger:profile' post.author.pk %}">{{ post.author.username }}</a>
+    <small>{{ post.created_at|date:"d.m.Y H:i" }}</small>
+</p>
+{{ post.content|default_if_none:""|linebreaks }}
+
+{% if post.media %}
+    <p>
+        <a href="{{ post.media.url }}">
+            <img class="img-fluid rounded" src="{{ post.media.url }}" alt="Відкрити вкладення" loading="lazy">
+        </a>
+    </p>
+{% endif %}
+{% if post.link %}
+    <p><a href="{{ post.link }}" class="text-break">{{ post.link }}</a></p>
+{% endif %}
