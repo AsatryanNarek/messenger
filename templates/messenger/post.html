@@ -4,13 +4,21 @@
 </p>
 {{ post.content|default_if_none:""|linebreaks }}
 
-{% if post.media %}
+{% if post.has_media_file %}
     <p>
         <a href="{{ post.media.url }}">
             <img class="img-fluid rounded" src="{{ post.media.url }}" alt="Відкрити вкладення" loading="lazy">
         </a>
     </p>
+{% elif post.media %}
+    <p class="text-muted border rounded p-2">
+        Файл вкладення не знайдено на диску: {{ post.media.name }}
+    </p>
 {% endif %}
 {% if post.link %}
     <p><a href="{{ post.link }}" class="text-break">{{ post.link }}</a></p>
 {% endif %}
+
+
+
+

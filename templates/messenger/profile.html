@@ -2,8 +2,10 @@
 
 {% block content %}
 <h1>{{ member.username }}</h1>
-{% if profile.avatar %}
+{% if profile.has_avatar_file %}
     <img class="rounded" src="{{ profile.avatar.url }}" width="100" alt="Аватар">
+{% elif profile.avatar %}
+    <p class="text-muted">Файл аватара не знайдено: {{ profile.avatar.name }}</p>
 {% endif %}
 {% if profile.bio %}
     {{ profile.bio|linebreaks }}

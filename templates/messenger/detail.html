@@ -23,7 +23,7 @@
 {% endfor %}
 
 {% if user.is_authenticated %}
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
         <button class="btn btn-primary">Надіслати</button>
@@ -32,3 +32,13 @@
     <a href="{% url 'messenger:login' %}?next={{ request.path|urlencode }}">Увійти, щоб залишити коментар</a>
 {% endif %}
 {% endblock %}
+
+{% if comment.has_media_file %}
+    <p>
+        <a href="{{ comment.media.url }}">
+            <img class="img-fluid rounded" src="{{ comment.media.url }}" alt="Фото до коментаря" loading="lazy">
+        </a>
+    </p>
+{% elif comment.media %}
+    <p class="text-muted">Файл коментаря не знайдено: {{ comment.media.name }}</p>
+{% endif %}

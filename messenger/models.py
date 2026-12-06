@@ -14,6 +14,15 @@ class Post(models.Model):
 
     def __str__(self):
         return (self.content or "")[:50] or f"Публикация {self.pk}"
+    @property
+    def has_media_file(self):
+        return bool(self.media and self.media.name and self.media.storage.exists(self.media.name))
+    def __str__(self):
+        return f"Профіль {self.user.username}"
+    @property
+    def has_avatar_file(self):
+        return bool(self.avatar and self.avatar.name and self.avatar.storage.exists(self.avatar.name))
+
 
 
 class Comment(models.Model):
@@ -26,6 +35,9 @@ class Comment(models.Model):
 
     def __str__(self):
         return self.content[:50]
+    @property
+    def has_media_file(self):
+        return bool(self.media and self.media.name and self.media.storage.exists(self.media.name))
 
 
 class Like(models.Model):

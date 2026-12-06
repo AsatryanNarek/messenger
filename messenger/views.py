@@ -46,8 +46,8 @@ def feed(request):
 
 
 def post_detail(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    form = CommentForm()
+    post = get_object_or_404(Post.objects.select_related("author"), pk=pk)
+    form = CommentForm(request.POST, request.FILES)
     if request.method == "POST":
         if not request.user.is_authenticated:
             return redirect("messenger:login")
@@ -116,7 +116,7 @@ def profile(request, pk):
     return render(request, "messenger/profile.html", {
         "member": member,
         "profile": getattr(member, "profile", None),
-        "posts": member.posts.order_by("-created_at"),
+        "posts": member.posts.select_related("author").order_by("-created_at"),
     })
 
 

@@ -21,8 +21,8 @@ class PostForm(forms.ModelForm):
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
-        fields = ["content"]
-        labels = {"content": "Коментар"}
+        fields = ["content", "media"]
+        labels = {"content": "Коментар", "media": "Фото"}
 
 
 class ProfileForm(forms.ModelForm):
