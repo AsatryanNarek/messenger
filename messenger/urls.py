@@ -17,4 +17,6 @@ urlpatterns = [
     path("profiles/<int:pk>/", views.profile, name="profile"),
     path("profiles/edit/", views.profile_edit, name="profile_edit"),
     path("messages/", views.inbox, name="inbox"),
+    path("messages/start/", views.chat_start, name="chat_start"),
+    path("messages/<int:pk>/", views.chat_detail, name="chat_detail"),
 ]

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p><a href="{% url 'messenger:inbox' %}">До всіх розмов</a></p>
+<h1>Розмова з {{ other_user.username }}</h1>
+
+{% for message in chat_messages %}
+    <article class="card card-body my-2">
+        <strong>{{ message.sender.username }}</strong>
+        <small>{{ message.created_at|date:"d.m.Y H:i" }}</small>
+        {{ message.text|linebreaksbr }}
+    </article>
+{% empty %}
+    <p>Повідомлень поки немає.</p>
+{% endfor %}
+
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <label for="text">Повідомлення</label>
+    <textarea id="text" name="text" class="form-control mb-2"
+              rows="3" maxlength="2000" required></textarea>
+    <button class="btn btn-primary">Надіслати</button>
+</form>
+{% endblock %}

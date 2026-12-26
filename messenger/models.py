@@ -53,3 +53,25 @@ class Profile(models.Model):
     bio = models.TextField(blank=True, null=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
+class Chat(models.Model):
+    first_user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="chats_as_first"
+    )
+    second_user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="chats_as_second"
+    )
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["first_user", "second_user"],
+                name="unique_chat_pair",
+            ),
+        ]
+
+class Message(models.Model):
+    chat = models.ForeignKey(
+        Chat, on_delete=models.CASCADE, related_name="messages"
+    )
+    sender = models.ForeignKey(User, on_delete=models.CASCADE)
+    text = models.CharField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
