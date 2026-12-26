@@ -11,4 +11,4 @@ COPY . /app/
 RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
-CMD sh -c "python manage.py migrate && gunicorn назва_вашого_проєкту.wsgi -b 0.0.0.0:8000"
+CMD sh -c "python manage.py migrate && gunicorn messenger_project.wsgi -b 0.0.0.0:8000"
